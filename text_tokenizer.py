@@ -63,11 +63,11 @@ class SimpleTokenizer:
 
 all_tokens = sorted(list(set(preprocessed)))
 all_tokens.extend(["<|endoftext|>", "<|unk|>"]) #unk = unknown token
-vocab = {token: integer for integer, token in enumerate(all_tokens)}
+vocab = {token: integer for integer, token in enumerate(all_tokens)} # processed vocab to tokenize
 
 print("Vocab size: ", len(vocab.items()))
 
-tokenizer = SimpleTokenizer(vocab)
+tokenizer = SimpleTokenizer(vocab) 
 
 text1 = input("Enter the first text: ")
 text2 = input("Enter the second text: ")
@@ -75,7 +75,7 @@ text2 = input("Enter the second text: ")
 text = " <|endoftext|> ".join((text1, text2))
 print(text)
 
-ids = tokenizer.encode(text)
+ids = tokenizer.encode(text) # define 
 
 print("Encoded ids: ", ids)
 print("Decoded text: ", tokenizer.decode(ids))
